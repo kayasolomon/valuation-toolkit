@@ -1,5 +1,7 @@
 # valuation-toolkit
 
+![tests](https://github.com/kayasolomon/valuation-toolkit/actions/workflows/tests.yml/badge.svg)
+
 **Institutional-style DCF and trading-comps valuation in Python — driver-based forecasts, a proper WACC build-up, sensitivity tables, and a formatted Excel workbook, from one YAML file.**
 
 Most "DCF in Python" examples are toy scripts with hard-coded numbers. This toolkit is structured the way an analyst actually builds a valuation: assumptions live in a reviewable YAML file, the model is driver-based (revenue growth, margins, capex, working capital), the discount rate is built up via CAPM rather than guessed, and the terminal value is cross-checked two ways. It ships with a fully worked example company so you can run a complete valuation — terminal report, football field, Excel workbook — in under five minutes.
