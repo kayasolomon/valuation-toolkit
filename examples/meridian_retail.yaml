@@ -1,0 +1,48 @@
+# Worked example: Meridian Retail plc — a FICTIONAL UK general retailer.
+# All figures are synthetic and chosen only to be internally consistent.
+# Copy this file and replace the numbers with your own company's drivers.
+
+company:
+  name: "Meridian Retail plc"
+  ticker: "MRDN (fictional)"
+  currency: GBP
+  shares_outstanding_m: 420.0
+  net_debt_m: 610.0
+
+dcf:
+  revenue_m: 1250.0                 # last actual full-year revenue (FY25)
+  revenue_growth: [0.060, 0.055, 0.050, 0.045, 0.040]   # 5-year fade
+  ebitda_margin: 0.145
+  da_pct_revenue: 0.032
+  capex_pct_revenue: 0.042
+  nwc_pct_revenue: 0.11             # ΔNWC = 11% of each year's revenue increase
+  tax_rate: 0.25
+  terminal_growth: 0.02
+  exit_ev_ebitda: 7.5               # cross-check for the Gordon terminal value
+
+wacc:
+  risk_free_rate: 0.038             # 10y gilt proxy
+  equity_risk_premium: 0.055
+  beta: 1.05
+  size_premium: 0.010
+  pretax_cost_of_debt: 0.058
+  target_debt_weight: 0.30          # D / (D + E)
+
+scenarios:
+  bull: { revenue_growth_delta: 0.015, ebitda_margin_delta: 0.010 }
+  bear: { revenue_growth_delta: -0.020, ebitda_margin_delta: -0.015 }
+
+comps:
+  # Target LTM metrics (consistent with the DCF's last actual year).
+  target_metrics:
+    ebitda_m: 181.25                # 1,250 × 14.5% margin
+    sales_m: 1250.0
+    net_income_m: 78.0
+  # Fictional peer set with plausible mid-market retail multiples.
+  peers:
+    - { name: "Cromwell Stores",   ev_m: 2100.0, ebitda_m: 300.0, sales_m: 2300.0, price: 4.10, eps: 0.38 }
+    - { name: "Fairholt Group",    ev_m: 1450.0, ebitda_m: 235.0, sales_m: 1900.0, price: 2.85, eps: 0.31 }
+    - { name: "Westbrook Trading", ev_m: 3300.0, ebitda_m: 390.0, sales_m: 3600.0, price: 6.40, eps: 0.47 }
+    - { name: "Alderwick plc",     ev_m:  980.0, ebitda_m: 150.0, sales_m: 1250.0, price: 1.95, eps: 0.20 }
+    - { name: "Kestrel Retail",    ev_m: 2650.0, ebitda_m: 310.0, sales_m: 2450.0, price: 5.20, eps: 0.42 }
+    - { name: "Danbury Home",      ev_m: 1750.0, ebitda_m: 240.0, sales_m: 2050.0, price: 3.30, eps: 0.30 }
